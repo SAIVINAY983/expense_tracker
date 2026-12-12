@@ -1,0 +1,71 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!-- Desktop Fixed Sidebar -->
+<aside class="app-sidebar">
+    <a href="${pageContext.request.contextPath}/dashboard" class="sidebar-brand">
+        <span class="brand-badge"><i class="bi bi-wallet2"></i></span>
+        <div>
+            <div class="fw-bold lh-sm">ExpenseTracker</div>
+            <div class="text-muted" style="font-size: 0.72rem;">Personal Finance</div>
+        </div>
+    </a>
+
+    <nav class="nav flex-column sidebar-nav flex-grow-1">
+        <a class="nav-link ${activePage == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/dashboard">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a class="nav-link ${activePage == 'add-transaction' ? 'active' : ''}" href="${pageContext.request.contextPath}/add-transaction">
+            <i class="bi bi-plus-circle"></i> Add Transaction
+        </a>
+        <a class="nav-link ${activePage == 'transactions' ? 'active' : ''}" href="${pageContext.request.contextPath}/transactions">
+            <i class="bi bi-list-ul"></i> Transaction History
+        </a>
+        <a class="nav-link ${activePage == 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/reports">
+            <i class="bi bi-bar-chart-line"></i> Reports
+        </a>
+        <a class="nav-link ${activePage == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+    </nav>
+
+    <form method="post" action="${pageContext.request.contextPath}/logout" class="pt-3 border-top m-0">
+        <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+        <button type="submit" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </form>
+</aside>
+
+<!-- Mobile Offcanvas Navigation Drawer -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2" id="mobileNavLabel">
+            <i class="bi bi-wallet2 text-primary"></i> ExpenseTracker
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <nav class="nav flex-column sidebar-nav flex-grow-1">
+            <a class="nav-link ${activePage == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/dashboard">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a class="nav-link ${activePage == 'add-transaction' ? 'active' : ''}" href="${pageContext.request.contextPath}/add-transaction">
+                <i class="bi bi-plus-circle"></i> Add Transaction
+            </a>
+            <a class="nav-link ${activePage == 'transactions' ? 'active' : ''}" href="${pageContext.request.contextPath}/transactions">
+                <i class="bi bi-list-ul"></i> Transaction History
+            </a>
+            <a class="nav-link ${activePage == 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/reports">
+                <i class="bi bi-bar-chart-line"></i> Reports
+            </a>
+            <a class="nav-link ${activePage == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+                <i class="bi bi-person-circle"></i> Profile
+            </a>
+        </nav>
+        <form method="post" action="${pageContext.request.contextPath}/logout" class="pt-3 border-top m-0">
+            <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+            <button type="submit" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </form>
+    </div>
+</div>

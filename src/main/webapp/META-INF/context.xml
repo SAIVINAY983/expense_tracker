@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor"
+                     sameSiteCookies="lax" />
+    <!-- Respect X-Forwarded-Proto / X-Forwarded-Port from Render's HTTPS reverse proxy -->
+    <Valve className="org.apache.catalina.valves.RemoteIpValve"
+           protocolHeader="X-Forwarded-Proto"
+           portHeader="X-Forwarded-Port" />
+</Context>

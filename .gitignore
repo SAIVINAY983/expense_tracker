@@ -1,0 +1,27 @@
+# Maven build output
+target/
+
+# Environment & secrets
+.env
+.env.*
+*.properties.local
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
